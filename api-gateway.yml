@@ -25,19 +25,19 @@ spring:
             allowCredentials: true
 
       routes:
-        # User Service - Auth, User, Role APIs
+        # User Service
         - id: user-service
-          uri: http://localhost:8082
+          uri: lb://user-service
           predicates:
             - Path=/api/auth/**,/api/users/**,/api/roles/**
 
-        # Product API
+        # Product Service - Products and uploads
         - id: product-service
           uri: lb://product-service
           predicates:
             - Path=/api/products/**,/uploads/products/**
 
-        # Category API
+        # Product Service - Categories
         - id: category-service
           uri: lb://product-service
           predicates:
