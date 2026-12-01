@@ -5,9 +5,6 @@ spring:
   application:
     name: api-gateway
 
-  config:
-    import: optional:configserver:http://localhost:8888
-
   cloud:
     gateway:
       globalcors:
@@ -34,13 +31,13 @@ spring:
           predicates:
             - Path=/api/auth/**,/api/users/**,/api/roles/**
 
-        # Product Service
+        # Product Service - Products and uploads
         - id: product-service
           uri: lb://product-service
           predicates:
             - Path=/api/products/**,/uploads/products/**
 
-        # Category Service
+        # Product Service - Categories
         - id: category-service
           uri: lb://product-service
           predicates:
