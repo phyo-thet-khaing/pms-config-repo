@@ -25,19 +25,16 @@ spring:
             allowCredentials: true
 
       routes:
-        # User Service
         - id: user-service
           uri: lb://user-service
           predicates:
             - Path=/api/auth/**,/api/users/**,/api/roles/**
 
-        # Product Service - Products and uploads
         - id: product-service
           uri: lb://product-service
           predicates:
             - Path=/api/products/**,/uploads/products/**
 
-        # Product Service - Categories
         - id: category-service
           uri: lb://product-service
           predicates:
@@ -45,6 +42,9 @@ spring:
 
 eureka:
   client:
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
     service-url:
       defaultZone: http://localhost:8761/eureka/
 
