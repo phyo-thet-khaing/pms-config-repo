@@ -40,6 +40,11 @@ spring:
           predicates:
             - Path=/api/categories/**
 
+        - id: supplier-service
+          uri: lb://supplier-service
+          predicates:
+            - Path=/api/suppliers/**
+
 eureka:
   client:
     register-with-eureka: true
